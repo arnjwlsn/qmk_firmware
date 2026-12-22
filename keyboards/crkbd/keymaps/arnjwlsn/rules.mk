@@ -2,6 +2,7 @@ MOUSEKEY_ENABLE = no
 RGBLIGHT_ENABLE = no
 RGB_MATRIX_ENABLE = no
 OLED_ENABLE     = yes
+WPM_ENABLE      = yes
 LTO_ENABLE      = yes
 BOOTLOADER      = atmel-dfu
 COMBO_ENABLE    = no

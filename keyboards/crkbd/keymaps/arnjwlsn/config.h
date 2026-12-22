@@ -36,4 +36,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 // time (ms) with no other key pressed (process_late_tap)
 #define LATE_TAP_TERM 1000
 
+// Tell the half without USB when either half is in use, so its screen sleeps and
+// wakes, and the layer and typing speed, which the right screen shows
+#define SPLIT_ACTIVITY_ENABLE
+#define SPLIT_LAYER_STATE_ENABLE
+#define SPLIT_WPM_ENABLE
+
 #define OLED_FONT_H "keyboards/crkbd/lib/glcdfont.c"

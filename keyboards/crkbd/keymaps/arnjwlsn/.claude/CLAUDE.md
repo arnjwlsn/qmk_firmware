@@ -78,6 +78,29 @@ SKIP_FLASHING_SUPPORT=1 ./util/docker_build.sh crkbd:arnjwlsn
   in the container with `make test:<folder>`.
 - Shift+Backspace = Delete was tried as a key override and reverted (43d2262c2c). Delete is on `_NAV1`.
 
+## Screens
+
+- Both are 32x128 upright (`OLED_ROTATION_270`).
+- They go by physical half (`is_keyboard_left`), not by which half has USB.
+- Right: a rocket with stars and asteroids behind it, and a solid bar with the layer name on top (5 characters at most).
+- Left: stars and asteroids, without the rocket. A pressed key shows as a circle in its own spot, and fades on release. The
+  spots are seven even rows of six: left half, all six thumb keys, right half. It has no layer name.
+- A circle breaks the asteroids it touches when the key goes down (`press_key`): big into two medium, medium into two
+  small, small into dust. `render_asteroids` moves and draws it all. Pieces that drift off a side are gone; the
+  sides don't connect.
+- Both screens pick from the 11 outlines in `rock_shapes`, 24 bytes each. After adding one, update `first_shape` and
+  `shape_count`. Avoid outlines with a notch in one side; they look like hearts or Pac-Man at this size.
+- The rocket is stored once and drawn by `render_rocket`. Avoid `oled_clear` in animations: it marks the whole screen as
+  changed, so everything is sent again each frame.
+- The left half sees key presses from both halves because QMK's Corne config turns on `SPLIT_TRANSPORT_MIRROR`. The
+  layer and typing speed are synced too, for the right screen when USB is in the left half. Read the speed from
+  `typing_speed`: on the half without USB, QMK overwrites `get_current_wpm()` before the screens are drawn.
+- Screens turn off after `SCREEN_SLEEP` without typing. QMK's own timeout never fires, since the animation resets it.
+- To check a drawing without flashing, compile the `OLED_ENABLE` block with gcc against stubs of the `oled_*` functions
+  and save the 512-byte buffer as an image.
+- https://claude.ai/artifact/J71dK67sjqQB4H9MQRM96j is a private preview of both screens. Show design changes there and
+  get an OK before changing `keymap.c`.
+
 ## Layer diagram
 
 `layers.html` in the keymap folder shows every layer; open it in a browser. It's an exact copy of the private page below,
