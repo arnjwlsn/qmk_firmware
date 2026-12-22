@@ -6,7 +6,8 @@ don't diff against it. To see the fork's own changes: `git log --no-merges -- ke
 
 ## Hardware
 
-- Corne rev1, ATmega32U4, `atmel-dfu` bootloader (set in `rules.mk`), one OLED per half.
+- Corne rev1, ATmega32U4, `atmel-dfu` bootloader (set in `rules.mk`), one OLED per half. No LEDs are fitted,
+  so RGB is off in `rules.mk`.
 - `MASTER_RIGHT`: the USB cable goes in the right half.
 - USB IDs in `lsusb`: `4653:0001` when running normally, `03eb:2ff4` when in the bootloader.
 
@@ -23,7 +24,7 @@ SKIP_FLASHING_SUPPORT=1 ./util/docker_build.sh crkbd:arnjwlsn
 - Takes a few seconds. Output is `crkbd_rev1_arnjwlsn.hex` in the repo root (gitignored).
 - Harmless noise: "input device is not a TTY", and `cp: cannot create regular file '/qmk_userspace/...'`.
 - `./util/docker_build.sh clean` clears `.build`; use it after merging upstream.
-- Check the size line at the end. The limit is 28672 bytes; the keymap was at 24976 (87%) in December 2026.
+- Check the size line at the end. The limit is 28672 bytes; the keymap was at 22520 (78%) in December 2026.
   The eight 512-byte rocket frames in `keymap.c` take 4 KB of that.
 
 ## Flash
@@ -39,7 +40,8 @@ SKIP_FLASHING_SUPPORT=1 ./util/docker_build.sh crkbd:arnjwlsn
 - Only flash when the user asks: it needs a button press and takes their keyboard offline.
 - The target only finishes once a bootloader appears, so don't run it as a blocking command.
 - The left half has its own controller. Keymap and tapping changes only need the right half. Flash the left too
-  (USB cable moved to it, same `.hex`) after merging upstream or changing split, OLED or RGB behaviour.
+  (USB cable moved to it, same `.hex`) after merging upstream or changing split or OLED behaviour,
+  or turning a feature on or off in `rules.mk` (both halves must agree on the data they sync).
 - Fallback for entering the bootloader: hold P (right half) or Q (left half) while plugging in that half. This also
   resets the EEPROM.
 - If the bootloader is never found, check that `/etc/udev/rules.d/50-qmk.rules` matches `util/udev/50-qmk.rules`,
