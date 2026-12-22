@@ -15,7 +15,7 @@ enum layers {
 #define NV_A    LT(_NAV2, KC_A)    // Turn on navigation layer when held, kc when tapped
 
 #define LALT_Z  LALT_T(KC_Z)    // Left Alt when held, Z when tapped
-#define LCTL_BS LCTL_T(KC_BSLS) // Left Alt when held, Z when tapped
+#define LCTL_BS LCTL_T(KC_BSLS) // Left Ctrl when held, \ when tapped
 
 // Combos
 #define PRV_WS  LCTL(LWIN(KC_LEFT))  // Previous workspace

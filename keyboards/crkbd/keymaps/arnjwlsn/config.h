@@ -28,8 +28,4 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define PERMISSIVE_HOLD
 #define HOLD_ON_OTHER_KEY_PRESS_PER_KEY
 
-#ifdef COMBO_ENABLE
-#define COMBO_COUNT 25
-#endif
-
 #define OLED_FONT_H "keyboards/crkbd/lib/glcdfont.c"
