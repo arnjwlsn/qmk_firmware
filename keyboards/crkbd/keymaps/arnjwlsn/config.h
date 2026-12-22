@@ -20,7 +20,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #pragma once
 
-#define MASTER_RIGHT
+// Each half remembers which side it is, so USB can go in either one. The side is
+// written by the split-left and split-right flash commands.
+#define EE_HANDS
 
 #define TAPPING_TERM_PER_KEY
 #define TAPPING_TERM 200

@@ -1,0 +1,31 @@
+#!/bin/sh
+# Build and flash Aaron's keyboards.
+#   ./flash corne left     build, then flash the half that USB is plugged into
+#   ./flash sofle right
+#   ./flash corne          only build
+
+usage() {
+    echo "Usage: ./flash corne|sofle [left|right]"
+    echo "Name the half that USB is plugged into, or leave it out to only build."
+    exit 1
+}
+
+[ $# -le 2 ] || usage
+
+case "$1" in
+    corne) keymap=crkbd:arnjwlsn       target=dfu-split     press="once" ;;
+    sofle) keymap=sofle_choc:arnjwlsn  target=avrdude-split press="twice quickly" ;;
+    *) usage ;;
+esac
+
+cd "$(dirname "$0")" || exit 1
+
+case "$2" in
+    left | right)
+        echo "Flashing the $2 half of the $1. USB must be plugged into that half."
+        echo "When the dots appear, press its reset button $press."
+        exec ./util/docker_build.sh "$keymap:$target-$2"
+        ;;
+    "") SKIP_FLASHING_SUPPORT=1 exec ./util/docker_build.sh "$keymap" ;;
+    *) usage ;;
+esac

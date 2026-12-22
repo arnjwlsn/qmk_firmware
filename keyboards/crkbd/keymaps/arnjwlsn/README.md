@@ -20,6 +20,4 @@ next to the right screen to enable this.
 In the past, the computer was unable to recognize and communicate with the 
 keyboard's bootloader. 
 
-1. `sudo wget -O /etc/udev/rules.d/50-qmk.rules https://raw.githubusercontent.com/qmk/qmk_firmware/master/util/udev/50-qmk.rules`
-2. `sudo udevadm control --reload-rules`
-3. `sudo udevadm trigger`
+Run `./util/install_udev.sh` from the repo root to install the udev rules.

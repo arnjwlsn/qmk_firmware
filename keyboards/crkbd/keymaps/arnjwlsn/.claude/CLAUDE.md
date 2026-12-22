@@ -1,14 +1,15 @@
 # Corne keymap (crkbd/rev1)
 
-This folder is the only thing this fork changes from upstream QMK. Keep edits here so upstream merges stay
-conflict-free. Work happens on the `arnjwlsn` branch; the fork's `master` is an old upstream snapshot (2023), so
-don't diff against it. To see the fork's own changes: `git log --no-merges -- keyboards/crkbd/keymaps/arnjwlsn`.
+This fork only adds two `arnjwlsn` keymap folders and the `flash` script to upstream QMK. The other folder is
+`keyboards/sofle_choc/keymaps/arnjwlsn`. Keep edits inside them so upstream merges stay conflict-free. Work happens on
+the `arnjwlsn` branch; the fork's `master` is an old upstream snapshot (2023), so don't diff against it. To see the
+fork's own changes: `git log --no-merges -- flash keyboards/crkbd/keymaps/arnjwlsn`.
 
 ## Hardware
 
 - Corne rev1, ATmega32U4, `atmel-dfu` bootloader (set in `rules.mk`), one OLED per half. No LEDs are fitted,
   so RGB is off in `rules.mk`.
-- `MASTER_RIGHT`: the USB cable goes in the right half.
+- USB can go in either half (`EE_HANDS`: each half stores its side). Both halves must be connected to each other.
 - USB IDs in `lsusb`: `4653:0001` when running normally, `03eb:2ff4` when in the bootloader.
 
 ## Build
@@ -17,35 +18,46 @@ Run from the repo root. There is no native toolchain (`qmk`, `avr-gcc`) on the h
 `ghcr.io/qmk/qmk_cli` image, using podman if it is installed and docker otherwise.
 
 ```sh
-SKIP_FLASHING_SUPPORT=1 ./util/docker_build.sh crkbd:arnjwlsn
+./flash corne
 ```
 
-- `SKIP_FLASHING_SUPPORT=1` skips the privileged container and `/dev` mount, which only flashing needs.
+- This runs `SKIP_FLASHING_SUPPORT=1 ./util/docker_build.sh crkbd:arnjwlsn`. `SKIP_FLASHING_SUPPORT=1` skips the
+  privileged container and `/dev` mount, which only flashing needs.
 - Takes a few seconds. Output is `crkbd_rev1_arnjwlsn.hex` in the repo root (gitignored).
 - Harmless noise: "input device is not a TTY", and `cp: cannot create regular file '/qmk_userspace/...'`.
-- `./util/docker_build.sh clean` clears `.build`; use it after merging upstream.
-- Check the size line at the end. The limit is 28672 bytes; the keymap was at 22520 (78%) in December 2026.
-  The eight 512-byte rocket frames in `keymap.c` take 4 KB of that.
+- `./util/docker_build.sh clean` clears `.build`; use it after merging upstream and running
+  `git submodule update --init --recursive`.
+- Check the size line at the end. The limit is 28672 bytes; the keymap was at 25318 (88%) in December 2026.
 
 ## Flash
 
 ```sh
-./util/docker_build.sh crkbd:arnjwlsn:flash
+./flash corne right   # USB in the right half
+./flash corne left    # USB in the left half
 ```
 
-1. Start the command. It builds, then waits for the bootloader, printing dots.
-2. The user presses the reset button next to the right screen. The keyboard stops typing until flashing finishes.
-3. `dfu-programmer` erases, writes and resets the board.
+These run the `dfu-split-right` and `dfu-split-left` targets.
+
+1. Start the command for the half that has USB. It builds, then waits for the bootloader, printing dots.
+2. The user presses the reset button next to that half's screen. The keyboard stops typing until flashing finishes.
+3. `dfu-programmer` erases, writes the side and the firmware, and resets the board.
+
+If the halves swap keys, a half has the wrong side stored: flash it again with the right command. Plain `:flash` doesn't
+write the side.
+
+`EXEC_DFU` in `rules.mk` replaces QMK's own flash command, using `override` so QMK's later definition is ignored.
+QMK's version ended with `Error 254` after a good flash because the final restart reports an error, and ignored
+failures while erasing or writing. If upstream changes `EXEC_DFU` in `platforms/avr/flash.mk`, check whether this
+override is still needed.
 
 - Only flash when the user asks: it needs a button press and takes their keyboard offline.
 - The target only finishes once a bootloader appears, so don't run it as a blocking command.
-- The left half has its own controller. Keymap and tapping changes only need the right half. Flash the left too
-  (USB cable moved to it, same `.hex`) after merging upstream or changing split or OLED behaviour,
-  or turning a feature on or off in `rules.mk` (both halves must agree on the data they sync).
+- Each half has its own controller, and the one with USB handles the keys. Flash both after any change, so the keyboard
+  works the same from either side. After a merge or a change to split settings, screens or `rules.mk`, both must match.
 - Fallback for entering the bootloader: hold P (right half) or Q (left half) while plugging in that half. This also
   resets the EEPROM.
-- If the bootloader is never found, check that `/etc/udev/rules.d/50-qmk.rules` matches `util/udev/50-qmk.rules`,
-  then reload udev (steps in `README.md`).
+- If the bootloader is never found, check that `/etc/udev/rules.d/50-qmk.rules` has a line for `03eb:2ff4`. If not,
+  the user can run `./util/install_udev.sh`, which downloads and installs the rules with sudo.
 
 ## Keymap
 
