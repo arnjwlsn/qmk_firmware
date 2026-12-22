@@ -28,4 +28,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define PERMISSIVE_HOLD
 #define HOLD_ON_OTHER_KEY_PRESS_PER_KEY
 
+// Type the letter when a tap-hold key follows another key this quickly (ms)
+#define FLOW_TAP_TERM 150
+#define SLASH_FLOW_TERM 80 // For /, shorter so switching workspace while typing works
+
+// Type A or Z when it's held past its tapping term but released within this
+// time (ms) with no other key pressed (process_late_tap)
+#define LATE_TAP_TERM 1000
+
 #define OLED_FONT_H "keyboards/crkbd/lib/glcdfont.c"

@@ -53,23 +53,40 @@ SKIP_FLASHING_SUPPORT=1 ./util/docker_build.sh crkbd:arnjwlsn
 |---------|----------------------------|-------------------------------------------------------------------|
 | `_BASE` | -                          | QWERTY                                                            |
 | `_SYM`  | right outer thumb (tap Win)| F-keys, symbols, brackets                                         |
-| `_NAV1` | `/`                        | left: number pad; right: arrows, Home/End, workspaces, volume     |
-| `_NAV2` | `A`                        | left-hand arrows on E/S/D/F                                       |
+| `_NAV1` | `/`                        | left: number pad; right: arrows, Home/End, Page Up/Down, desktops, volume, mic |
+| `_NAV2` | `A`                        | left hand: arrows, Home/End, Page Up/Down, cut/copy/paste, mic    |
 
-- Mod-taps: `Z` is Alt when held, `\` is Ctrl when held.
-- Tapping term is 200 ms, with 400 for `A` and 300 for `Z` and `\` (`get_tapping_term`).
-- Only the `_SYM` key switches to hold as soon as another key is pressed (`get_hold_on_other_key_press`);
+- Mod-tap: `Z` is Alt when held. `\` was Ctrl when held until December 2026; it's a plain key so `\n` can't become Ctrl+N.
+- Tapping term is 200 ms, with 400 for `A` and 300 for `Z` (`get_tapping_term`).
+- The `_SYM` and `_NAV1` keys switch to hold as soon as another key is pressed (`get_hold_on_other_key_press`), so
+  `/` must be released before the next key to type it. After a letter, Flow Tap still makes a fast `/` type;
   `PERMISSIVE_HOLD` applies to all of them.
-- A new layer needs an entry in `enum layers`, `keymaps` and the OLED `switch` in `render_rocket`.
-- `process_record_user` advances the rocket animation and sits inside `#ifdef OLED_ENABLE`. Move it out before
-  adding custom keycodes that must work without the OLED.
+- A new layer needs an entry in `enum layers`, `keymaps` and the OLED `switch` in `render_layer_name`.
+- `FLOW_TAP_TERM` (150 ms): `A` and `Z` type their letter when pressed this soon after another letter, comma, period,
+  semicolon, slash or space. Holding them for a layer or Alt needs a short pause after typing.
+- `SLASH_FLOW_TERM` (80 ms) is the same for `/`, except after a space or a Ctrl, Alt or Win shortcut (`after_shortcut`).
+  It was 150 until December 2026, when switching workspace soon after typing or Ctrl+S sent `/.`. Too short, and typing
+  `/` overlapped with the next letter uses the NAV layer; if that happens often, try 100.
+- Mic mute is `KC_F20`: QMK has no mic mute keycode, and Linux (xkb) maps F20 to `XF86AudioMicMute`.
+- `?` (Shift and `/`) was often lost until December 2026, when held over 200 ms or when the next key came before letting
+  go. With Shift down, `/` no longer switches to hold on the next key press, and `process_late_tap` types a late `?`.
+  Shift+arrows on NAV still selects text.
+- `process_late_tap`: `A` or `Z` still types if released between its tapping term and `LATE_TAP_TERM` (1000 ms) with no
+  other key pressed. Don't swap it for QMK's `RETRO_TAPPING`: in simulated tests (December 2026) that added Ctrl or
+  Shift left over from an earlier tap-hold key, so a slow `z` could come out as Ctrl+Z.
+- To test tap-hold changes without flashing, write a unit test like those in `tests/tap_hold_configurations` and run it
+  in the container with `make test:<folder>`.
 - Shift+Backspace = Delete was tried as a key override and reverted (43d2262c2c). Delete is on `_NAV1`.
 
 ## Layer diagram
 
+`layers.html` in the keymap folder shows every layer; open it in a browser. It's an exact copy of the private page below,
+so update both together.
+
 https://claude.ai/artifact/WW7NotUDrszPaq9jVY5opY is a private page showing every layer on the Corne layout. It is a
-hand-made copy of `keymap.c`: after changing a key or a tapping term, update the `L` table or the timing bars in the
-page's script.
+hand-made copy of `keymap.c`. Update it in the same turn as any change to a key or tapping term, even before the change is
+committed: edit the `L` table, the timing bars and the text around them. Start new or changed keys with `§` to tint them,
+and drop the old tints. Read the live page first, since it may have been edited by hand.
 
 ## Commits
 

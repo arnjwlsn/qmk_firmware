@@ -1,13 +1,12 @@
 // Author: Aaron Wilson
 // Keymap codes: https://github.com/qmk/qmk_firmware/blob/master/docs/keycodes.md
 #include QMK_KEYBOARD_H
-#include <stdio.h>
 
 enum layers {
     _BASE, // Default base layer
     _SYM,  // Symbols
     _NAV1, // Navigation (right hand) and number pad (left hand)
-    _NAV2, // Navigation (left hand)
+    _NAV2, // Navigation and editing (left hand)
 };
 
 #define WIN_SYM LT(_SYM, KC_LWIN)  // Turn on symbol layer when held, kc when tapped
@@ -15,7 +14,6 @@ enum layers {
 #define NV_A    LT(_NAV2, KC_A)    // Turn on navigation layer when held, kc when tapped
 
 #define LALT_Z  LALT_T(KC_Z)    // Left Alt when held, Z when tapped
-#define LCTL_BS LCTL_T(KC_BSLS) // Left Ctrl when held, \ when tapped
 
 // Combos
 #define PRV_WS  LCTL(LWIN(KC_LEFT))  // Previous workspace
@@ -24,6 +22,10 @@ enum layers {
 #define LOG_OUT LWIN(KC_L)           // Log out
 #define WIN_DOT LWIN(KC_DOT)         // Emoji
 #define ALT_Z   LALT(KC_Z)           // Alt+Z
+#define CUT     LCTL(KC_X)           // Cut
+#define COPY    LCTL(KC_C)           // Copy
+#define PASTE   LCTL(KC_V)           // Paste
+#define MIC_MUT KC_F20               // Mute the microphone (Linux maps F20 to mic mute)
 
 #define DEL_LN LCTL(KC_BSPC) // Delete a line (backwards)
 #define DEL_WD LALT(KC_BSPC) // Delete a word (backwards)
@@ -35,7 +37,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
              KC_ESC,    NV_A,    KC_S,    KC_D,    KC_F,    KC_G,                         KC_H,    KC_J,    KC_K,    KC_L, KC_SCLN, KC_QUOT,
         //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-            KC_LCTL,  LALT_Z,    KC_X,    KC_C,    KC_V,    KC_B,                         KC_N,    KC_M, KC_COMM,  KC_DOT, NV_SLSH, LCTL_BS,
+            KC_LCTL,  LALT_Z,    KC_X,    KC_C,    KC_V,    KC_B,                         KC_N,    KC_M, KC_COMM,  KC_DOT, NV_SLSH, KC_BSLS,
         //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
                                                 KC_LSFT,  KC_SPC, KC_BSPC,     KC_ENT, KC_LSFT, WIN_SYM
                                             //|--------+--------+--------|   |-------+--------+--------|
@@ -57,11 +59,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // Right pinky layer
     [_NAV1] = LAYOUT_split_3x6_3(
         //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-            _______,    KC_0,    KC_1,    KC_2,    KC_3, KC_PLUS,                      XXXXXXX, KC_HOME,   KC_UP,  KC_END, KC_PSCR,  KC_DEL,
+            _______,    KC_0,    KC_1,    KC_2,    KC_3, KC_PLUS,                      KC_PGUP, KC_HOME,   KC_UP,  KC_END, KC_PSCR,  KC_DEL,
         //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-            _______,  KC_DOT,    KC_4,    KC_5,    KC_6, KC_MINS,                      KC_ASTR, KC_LEFT, KC_DOWN, KC_RGHT, XXXXXXX, LOG_OUT,
+            _______,  KC_DOT,    KC_4,    KC_5,    KC_6, KC_MINS,                      KC_PGDN, KC_LEFT, KC_DOWN, KC_RGHT, XXXXXXX, LOG_OUT,
         //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-            _______,   ALT_Z,   KC_7,    KC_8,    KC_9,     KC_0,                       DEL_WD, KC_SLSH,  PRV_WS,  NXT_WS, KC_TRNS, WIN_DOT,
+            _______,   ALT_Z,   KC_7,    KC_8,    KC_9,     KC_0,                      MIC_MUT,  DEL_WD,  PRV_WS,  NXT_WS, KC_TRNS, WIN_DOT,
         //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
                                                 _______, _______, _______,    _______, KC_VOLD, KC_VOLU
                                             //|--------+--------+--------|   |-------+--------+--------|
@@ -70,11 +72,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // Left pinky layer
     [_NAV2] = LAYOUT_split_3x6_3(
         //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-            _______, _______, _______,   KC_UP, _______, _______,                      _______, _______, _______, _______, _______, _______,
+            _______, _______, KC_HOME,   KC_UP,  KC_END, KC_PGUP,                      _______, _______, _______, _______, _______, _______,
         //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-            _______, KC_TRNS, KC_LEFT, KC_DOWN, KC_RGHT, _______,                      _______, _______, _______, _______, _______, _______,
+            _______, KC_TRNS, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN,                      _______, _______, _______, _______, _______, _______,
         //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-            _______, _______, _______, _______, _______, _______,                      _______, _______, _______, _______, _______, _______,
+            _______, _______,     CUT,    COPY,   PASTE, MIC_MUT,                      _______, _______, _______, _______, _______, _______,
         //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
                                                 _______, _______, _______,    _______, _______, _______
                                             //|--------+--------+--------|   |-------+--------+--------|
@@ -88,7 +90,6 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
             return 400;
 
         case LALT_Z:
-        case LCTL_BS:
             return 300;
 
         default:
@@ -101,9 +102,69 @@ bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
   switch (keycode) {
     case WIN_SYM:
       return true;
+    case NV_SLSH:
+      // With Shift it's nearly always a ?, often still down when the next key is
+      // pressed. Shift + arrows still works, as letting go of the arrow first or
+      // holding / past its tapping term turns the layer on.
+      return !(get_mods() & MOD_MASK_SHIFT);
     default:
       return false;
   }
+}
+
+static bool after_shortcut = false; // The last key was pressed with Ctrl, Alt or Win
+
+// Skip Flow Tap for / after a space or a shortcut, so a number typed right after
+// a word, or switching workspace right after Ctrl+S, doesn't come out as / and
+// another key. After anything else, only very fast typing counts.
+uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_keycode) {
+    if (keycode == NV_SLSH) {
+        if (prev_keycode == KC_SPC || after_shortcut) return 0;
+        return is_flow_tap_key(prev_keycode) ? SLASH_FLOW_TERM : 0;
+    }
+    return is_flow_tap_key(keycode) && is_flow_tap_key(prev_keycode) ? FLOW_TAP_TERM : 0;
+}
+
+// Type A, Z or ? when it's released a little late and no other key was pressed.
+// Used in place of QMK's RETRO_TAPPING, which can add modifiers left over from
+// an earlier tap-hold key.
+static void process_late_tap(uint16_t keycode, keyrecord_t *record) {
+    static uint16_t held_key  = KC_NO;
+    static uint16_t held_time = 0;
+    static bool     shifted   = false; // Shift was down with /, or pressed just after it
+
+    bool in_time = held_key != KC_NO && timer_elapsed(held_time) < LATE_TAP_TERM;
+
+    if (record->event.pressed) {
+        if (held_key == NV_SLSH) {
+            if (keycode == KC_LSFT) {
+                shifted = true;
+                return;
+            }
+            // Space and Enter do nothing special on this layer, so they end a ?
+            if (shifted && in_time && (keycode == KC_SPC || keycode == KC_ENT)) tap_code16(KC_QUES);
+        }
+        bool is_held = (keycode == NV_A || keycode == LALT_Z || keycode == NV_SLSH) && record->tap.count == 0;
+        held_key     = is_held ? keycode : KC_NO;
+        held_time    = record->event.time;
+        shifted      = get_mods() & MOD_MASK_SHIFT;
+        return;
+    }
+
+    if (keycode != held_key) return;
+    held_key = KC_NO;
+    if (!in_time) return;
+
+    if (keycode == LALT_Z) {
+        // Pressing Ctrl during a lone Alt stops apps from opening their menus
+        if (get_mods() == MOD_BIT(KC_LALT)) tap_code(KC_RCTL);
+        unregister_mods(MOD_BIT(KC_LALT));
+        tap_code(KC_Z);
+    } else if (keycode == NV_A) {
+        tap_code(KC_A);
+    } else if (shifted) {
+        tap_code16(KC_QUES);
+    }
 }
 
 #ifdef OLED_ENABLE
@@ -220,14 +281,6 @@ void oled_render_logo(void) {
     oled_write_P(crkbd_logo, false);
 }
 
-bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    if (record->event.pressed) {
-        oled_index++;
-        oled_index %= 8;
-    }
-    return true;
-}
-
 bool oled_task_user(void) {
     if (!is_keyboard_master()) {
         oled_render_logo();
@@ -238,3 +291,12 @@ bool oled_task_user(void) {
 }
 
 #endif // OLED_ENABLE
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    if (record->event.pressed) after_shortcut = get_mods() & ~MOD_MASK_SHIFT;
+    process_late_tap(keycode, record);
+#ifdef OLED_ENABLE
+    if (record->event.pressed) oled_index = (oled_index + 1) % 8;
+#endif
+    return true;
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Corne layers</title>
+<meta name="claude:search" content="Keymap reference for a Corne (crkbd) split keyboard. Shows all four QMK layers, base, symbols, navigation with number pad, and left-hand arrows with editing keys, named SYM, NAV and EDIT, drawn as the real split layout with thumb keys and screens. Each layer has its own colour and the key to hold is marked. Also known as a keyboard cheat sheet or layout diagram.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#17161a,#fbf9ff);--soft:light-dark(#3a3840,#d9d5e2);
+--sym:#ff7d9c;--nav1:#46b4ff;--nav2:#ffd02e;--mod:#c9c4d4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:light-dark(#fff,#121115);color:var(--ink);font:600 16px/1.5 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
+section{padding:clamp(24px,3.5vw,52px) max(16px,4vw);background:var(--band)}
+section>*{max-width:1240px;margin-inline:auto}
+#base{--band:light-dark(#fff,#121115);--c:var(--mod)}
+#symbols{--band:light-dark(#ff9db4,#561a2b);--c:var(--sym)}
+#navigation{--band:light-dark(#7ccaff,#0b3a5c);--c:var(--nav1)}
+#arrows{--band:light-dark(#ffdc5e,#4f3d00);--c:var(--nav2)}
+#timing{--band:light-dark(#fff,#121115)}
+h1,h2{font-weight:900;line-height:1.05;margin-block:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(28px,4vw,40px)}
+p{margin-block:6px 18px;padding-inline-end:max(0px,100% - 66ch)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-block:14px 20px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:800;text-decoration:none;color:#17161a}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.kb{display:flex;gap:clamp(6px,2vw,28px)}
+.half{flex:1;container-type:inline-size}
+.pcb{--u:calc(100cqw/7.5);position:relative;height:calc(var(--u)*5.35);font-size:max(13px,calc(var(--u)*.25))}
+.pcb>svg.plate{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.k{position:absolute;left:calc(var(--u)*(var(--x) + .15));top:calc(var(--u)*(var(--y) + .15));width:calc(var(--u)*.93);height:calc(var(--u)*(var(--h,1) - .07));
+ transform:rotate(var(--r,0deg));border-radius:calc(var(--u)*.14);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.05;font-weight:800;
+ background:#f7f5fb;color:#17161a;box-shadow:inset 0 calc(var(--u)*-.07) 0 #cfcada}
+.k b{font-weight:900}.k.one b{font-size:1.5em;line-height:1}
+.k small{font-size:max(13px,.72em);font-weight:800;margin-top:2px;padding:0 1px;letter-spacing:-.02em;border-radius:5px;background:var(--h-c);color:#17161a;white-space:nowrap}
+.k.pass{background:#34323b;color:#a9a5b5;box-shadow:none}
+.k.off{background:none;box-shadow:inset 0 0 0 2px #45424e;color:#a9a5b5}
+.k.new{background:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:inset 0 calc(var(--u)*-.07) 0 var(--c)}
+.k.new.off{background:none;box-shadow:inset 0 0 0 2px var(--c)}
+.k.held{background:var(--c);box-shadow:inset 0 0 0 calc(var(--u)*.05) #fff}
+.oled{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*.45);width:calc(var(--u)*.78);height:calc(var(--u)*2.75);background:#050507;border-radius:calc(var(--u)*.08);box-shadow:0 0 0 1px #4a4754}
+.oled svg{width:100%;height:100%;display:block}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center;max-width:none}
+.bars div{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;color:#17161a;font-weight:800;white-space:nowrap}
+@media(max-width:679px){.kb{flex-direction:column;gap:12px}.half{flex:none;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<section id="base"><h1>Corne layers</h1>
+<nav aria-label="Layers"><a href="#symbols" style="background:var(--sym)">SYM: hold Win</a><a href="#navigation" style="background:var(--nav1)">NAV: hold /</a><a href="#arrows" style="background:var(--nav2)">EDIT: hold A</a></nav>
+<p>Colored labels show what a key does when you hold it. USB can go in either half.</p><div class="kb" data-l="base"></div></section>
+<section id="symbols"><h2>SYM: symbols and F-keys</h2><p>Hold the outer right thumb key. Dark keys keep what they do on the base layer.</p><div class="kb" data-l="sym"></div></section>
+<section id="navigation"><h2>NAV: numbers and navigation</h2><p>Hold / with the right pinky. Numbers are on the left hand, and arrows, paging, volume and mic mute are on the right. Add left Ctrl to Page Up or Page Down to switch tabs in most browsers.</p><div class="kb" data-l="nav1"></div></section>
+<section id="arrows"><h2>EDIT: left-hand arrows and editing</h2><p>Hold A with the left pinky. Add the left Shift thumb key to select text, then let go of Shift to cut or copy.</p><div class="kb" data-l="nav2"></div></section>
+<section id="timing"><h2>How long to hold</h2><p>Past this time the key counts as held. It also counts as held sooner if you press and release another key while it is down. The Win thumb key and / switch as soon as you press another key.</p><p>While you type quickly, these keys type their character. A and Z need a 150 ms pause before they work as hold keys. / needs 80 ms, or none after a space or a shortcut. If you hold A or Z too long but let go within a second without pressing anything else, you still get the letter.</p><div class="bars" id="bars"></div></section>
+<script>
+{
+// Source: keyboards/crkbd/keymaps/arnjwlsn/keymap.c. Each layer: 3 rows of 12, then 6 thumb keys.
+// '_' falls through to base, 'x' does nothing, '@' is the held key. 'tap|hold|colour' adds a hold label; '~' breaks a line. A leading '§' tints a recently changed key.
+const L={
+base:`Tab Q W E R T Y U I O P -
+Esc A|EDIT|nav2 S D F G H J K L ; '
+Ctrl Z|Alt|mod X C V B N M , . /|NAV|nav1 \\
+Shift Space Bksp Enter Shift Win|SYM|sym`,
+sym:`F12 F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11
+_ ! @@ # $ % ^ & * ( ) \`
+_ ~~ = + { [ ] } < > || Win~W
+_ _ _ _ _ @`,
+nav1:`_ 0 1 2 3 + PgUp Home ↑ End PrtSc Del
+_ . 4 5 6 - PgDn ← ↓ → x Win~L
+_ Alt~Z 7 8 9 0 Mic~mute Alt~Bksp Prev~desk Next~desk @ Win~.
+_ _ _ _ Vol~− Vol~+`,
+nav2:`_ _ Home ↑ End PgUp _ _ _ _ _ _
+_ @ ← ↓ → PgDn _ _ _ _ _ _
+_ _ Cut Copy Paste Mic~mute _ _ _ _ _ _
+_ _ _ _ _ _`};
+const lit={'@@':'@','~~':'~','||':'|'};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const parse=l=>L[l].split(/\s+/);
+const base=parse('base').map(t=>t.replace('§',''));
+const colY=[.3,.3,.1,0,.1,.2];
+const thumbs=[[3.55,3.35,0,1],[4.65,3.5,12,1],[5.8,3.42,25,1.5]];
+const rocket='M16 3h4v1h-4zM13 4h5v1h-5zM19 4h2v1h-2zM26 4h3v1h-3zM9 5h6v1h-6zM20 5h14v1h-14zM6 6h5v1h-5zM32 6h5v1h-5zM6 7h2v1h-2zM36 7h3v1h-3zM6 8h2v1h-2zM38 8h3v1h-3zM7 9h2v1h-2zM40 9h2v1h-2zM8 10h2v1h-2zM41 10h3v1h-3zM8 11h2v1h-2zM32 11h2v1h-2zM43 11h2v1h-2zM1 12h5v1h-5zM7 12h3v1h-3zM30 12h6v1h-6zM44 12h2v1h-2zM1 13h5v1h-5zM7 13h2v1h-2zM29 13h2v1h-2zM35 13h2v1h-2zM45 13h2v1h-2zM7 14h2v1h-2zM29 14h1v1h-1zM36 14h2v1h-2zM45 14h2v1h-2zM0 15h6v1h-6zM7 15h2v1h-2zM29 15h1v1h-1zM36 15h2v1h-2zM46 15h2v1h-2zM0 16h6v1h-6zM7 16h2v1h-2zM29 16h1v1h-1zM36 16h2v1h-2zM46 16h2v1h-2zM7 17h2v1h-2zM29 17h1v1h-1zM36 17h2v1h-2zM46 17h1v1h-1zM1 18h5v1h-5zM7 18h2v1h-2zM29 18h2v1h-2zM35 18h2v1h-2zM45 18h2v1h-2zM1 19h5v1h-5zM7 19h3v1h-3zM30 19h6v1h-6zM44 19h2v1h-2zM8 20h2v1h-2zM13 20h2v1h-2zM32 20h3v1h-3zM43 20h2v1h-2zM8 21h1v1h-1zM13 21h4v1h-4zM41 21h3v1h-3zM7 22h2v1h-2zM16 22h5v1h-5zM40 22h3v1h-3zM6 23h2v1h-2zM19 23h11v1h-11zM38 23h3v1h-3zM5 24h3v1h-3zM23 24h8v1h-8zM36 24h3v1h-3zM6 25h5v1h-5zM32 25h5v1h-5zM9 26h5v1h-5zM20 26h15v1h-15zM12 27h6v1h-6zM19 27h2v1h-2zM25 27h4v1h-4zM16 28h4v1h-4z';
+const plate='M.35 .3H1.9L2.1 .12H2.95L3.1 0H4L4.15 .12H5L5.1 .22H6.95Q7.2 .22 7.2 .47V3.5L7.42 3.75Q7.5 3.85 7.42 4L6.8 5.15Q6.68 5.35 6.45 5.25L5.3 4.75L3.6 4.55Q3.42 4.52 3.42 4.3V3.5H.35Q.05 3.5 .05 3.25V.55Q.05 .3 .35 .3Z';
+const name={'↑':'Up','↓':'Down','←':'Left','→':'Right'};
+function key(t,i,right,layer){
+  const th=i>=36, c=th?i-36:i%12, r=th?3:Math.floor(i/12);
+  let x,y,rot=0,h=1;
+  if(th){const m=right?5-c:c;[x,y,rot,h]=thumbs[m];if(right){x=7.5-x-1-.23;rot=-rot}}
+  else{const m=right?11-c:c;x=m;y=r+colY[m];if(right)x=7.5-m-1-.23}
+  let cls='k',tap,hold='',hc='';
+  if(t[0]==='§'){cls+=' new';t=t.slice(1)}
+  const pos=`--x:${x};--y:${y};--r:${rot}deg;--h:${h}`;
+  if(lit[t])tap=lit[t];
+  else if(t==='_'){cls+=' pass';tap=base[i].split('|')[0]}
+  else if(t==='x'){return `<div class="${cls} off" style="${pos}" title="No action"></div>`}
+  else if(t==='@'){cls+=' held';tap=base[i].split('|')[0];return `<div class="${cls}" style="${pos}"><b>${esc(tap)}</b><span>held</span></div>`}
+  else if(t.includes('|'))[tap,hold,hc]=t.split('|');
+  else tap=t;
+  const parts=lit[t]?[tap]:tap.split('~');
+  if(parts.length===1&&tap.length===1)cls+=' one';
+  return `<div class="${cls}" style="${pos};--h-c:var(--${hc})"${name[tap]?` title="${name[tap]}"`:''}><b>${parts.map(esc).join('<br>')}</b>${hold?`<small>${hold}</small>`:''}</div>`;
+}
+const screen={base:'',sym:'SYM',nav1:'NAV',nav2:'EDIT'};
+for(const el of document.querySelectorAll('.kb')){
+  const l=el.dataset.l,ks=parse(l);
+  el.innerHTML=[false,true].map(right=>{
+    const mine=ks.map((t,i)=>[t,i]).filter(([,i])=>(i>=36?i-36>=3:i%12>=6)===right);
+    const spot={sym:[5,3],nav1:[4,6],nav2:[1,1]}[l],keyMap=`<path fill="#e9f6ff" d="M3 9h1v1h-1zM17 40h1v1h-1zM28 24h1v1h-1zM8 84h1v1h-1zM21 99h1v1h-1zM13 120h1v1h-1zM5 60h1v1h-1z${spot?`M${1+spot[0]*5} ${6+spot[1]*18}h4v1h1v4h-1v1h-4v-1h-1v-4h1z`:''}"/>`;
+    const n=screen[l],bar=n?`<path d="M0 0h32v11h-32z" fill="#e9f6ff"/><text x="16" y="8.6" text-anchor="middle" fill="#050507" font-size="9.5" font-weight="900" font-family="monospace">${n}</text>`:'';
+    const art=(right?bar+`<g transform="translate(0 128) rotate(-90)" fill="#e9f6ff"><path transform="translate(40 0)" d="${rocket}"/></g>`
+      :keyMap);
+    return `<div class="half" role="group" aria-label="${right?'Right':'Left'} half"><div class="pcb"><svg class="plate" viewBox="0 0 7.5 5.35" aria-hidden="true"><path d="${plate}" fill="#1d1b22" ${right?'transform="matrix(-1 0 0 1 7.5 0)"':''}/></svg>${mine.map(([t,i])=>key(t,i,right,l)).join('')}<div class="oled" style="--x:${right?.47:6.25}" aria-hidden="true"><svg viewBox="0 0 32 128">${art}</svg></div></div></div>`}).join('');
+}
+document.getElementById('bars').innerHTML=[['A',400,'nav2'],['Z',300,'mod'],['/',200,'nav1'],['Win',200,'sym']]
+  .map(([k,ms,c])=>`<b>${k}</b><div style="width:${ms/4}%;background:var(--${c})">${ms} ms</div>`).join('');
+}
+</script></body></html>
